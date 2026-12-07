@@ -23,7 +23,7 @@ const routes = {
   careers: {
     title: 'Careers | GENAIXIS LABS PRIVATE LIMITED',
     h1: 'Build What the Next Generation of Businesses Will Use',
-    description: 'GENAIXIS is hiring interns — 5 WFH positions, 3-month internship. Final year students are eligible. Explore open and past roles on our careers page.',
+    description: 'GENAIXIS is hiring interns for a 3-month WFH internship. Apply and attend the scheduled online assessment through our careers page.',
   },
   contact: {
     title: 'Contact | GENAIXIS LABS PRIVATE LIMITED',

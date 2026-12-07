@@ -1,7 +1,7 @@
 export const assessmentUrl = 'https://www.learnstackhub.com/assessment';
 
 const ASSESSMENT_TIMEZONE = 'Asia/Kolkata';
-const ASSESSMENT_DATE = '2026-10-14'; // 14-10-2026
+const ASSESSMENT_DATE = '2026-12-09'; // 09-12-2026
 const ASSESSMENT_OPEN_HOUR = 11;
 const ASSESSMENT_OPEN_MINUTE = 0;
 const ASSESSMENT_CLOSE_HOUR = 13;

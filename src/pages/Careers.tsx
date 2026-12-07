@@ -55,6 +55,8 @@ type CareerRole = {
   positions?: string;
   duration?: string;
   eligibility?: string;
+  whoCanApply?: string[];
+  whatWeOffer?: string[];
 };
 
 const openRoles: CareerRole[] = [
@@ -64,13 +66,22 @@ const openRoles: CareerRole[] = [
     department: 'Engineering & Product',
     type: 'Internship',
     location: 'Work From Home (WFH)',
-    isOpen: false,
-    positions: '5 positions',
+    isOpen: true,
     duration: '3 months',
-    eligibility: 'Final year students are also eligible',
     summary:
       'Join GENAIXIS as an intern and work on real AI products, SaaS platforms, and software engineering tasks with mentor-led guidance in a remote-friendly setup.',
-    skills: ['Software Engineering', 'Web Development', 'Java', 'Python', 'AI Basics', 'Git'],
+    whoCanApply: [
+      'Freshers and recent graduates',
+      'Aspiring technology professionals',
+      'Individuals with a strong willingness to learn and grow',
+    ],
+    whatWeOffer: [
+      'Practical learning opportunities',
+      'Exposure to real-world projects',
+      'Technical skill development',
+      'Professional growth and collaborative learning',
+    ],
+    skills: ['Software Engineering', 'Web Development'],
   },
   {
     icon: Code2,
@@ -86,8 +97,8 @@ const openRoles: CareerRole[] = [
 ];
 const companyStats = (windowLabel: string, dayLabel: string, status: ReturnType<typeof getAssessmentStatus>) => {
   const stats = [
-    { value: 'Closed', label: 'Intern applications — WFH program' },
-    { value: '3 months', label: 'Internship duration' },
+    { value: '3 months', label: 'Internship program — WFH' },
+    { value: 'WFH', label: 'Work mode' },
   ];
   if (status === 'upcoming' || status === 'open') {
     stats.unshift({
@@ -165,7 +176,7 @@ export default function Careers() {
     <main>
       <SEO
         title="Careers | GENAIXIS LABS PRIVATE LIMITED"
-        description="GENAIXIS careers — explore our workplace, hiring process, and role listings including the intern program and past openings."
+        description="GENAIXIS is hiring interns for a 3-month WFH internship. Apply and attend the scheduled online assessment through our careers page."
         keywords="GENAIXIS careers, genaxis jobs, gen aixis careers, GENAIXIS intern hiring, software intern WFH, AI software jobs Hyderabad, SaaS engineering careers"
         canonicalPath="/careers/"
       />
@@ -174,7 +185,7 @@ export default function Careers() {
         tag="Careers"
         title="Build the next generation of"
         titleHighlight="intelligent products"
-        description="Explore careers at GENAIXIS. The intern and Java Developer applications are currently closed; you can still view role details and contact us for future opportunities."
+        description="GENAIXIS is hiring interns for a 3-month WFH internship. Online assessment details for internship applicants are on this page."
       >
         <div className="flex w-full max-w-md flex-col items-stretch gap-3 sm:mx-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
           <a
@@ -213,27 +224,34 @@ export default function Careers() {
                     <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 sm:text-xs">
                       Online Assessment — {assessmentDayLabel}
                     </span>
-                    <h2 className="mt-3 text-xl font-bold leading-snug text-white sm:text-3xl">Virtual L1 Assessment</h2>
-                    <p className="mt-1 text-sm font-medium text-brand-200 sm:text-base">{assessmentDateLabel}</p>
+                    <h2 className="mt-3 text-xl font-bold leading-snug text-white sm:text-3xl">Online Assessment</h2>
                     <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-                      {assessmentStatus === 'open'
-                        ? `The online assessment is live today, ${assessmentDateLabel}. Use the official LearnStackHub link below before ${assessmentCloseTimeLabel}.`
-                        : `GENAIXIS is conducting an online assessment on ${assessmentDateLabel}. The link opens at ${assessmentOpenTimeLabel} and is available until ${assessmentCloseTimeLabel}.`}
+                      GENAIXIS LABS is conducting an online assessment for interested candidates applying for our
+                      internship opportunities.
                     </p>
                     <ul className="mt-4 space-y-2 text-sm text-slate-300">
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
-                        Complete the test online from any location through LearnStackHub.
+                        <span>
+                          <span className="font-semibold text-slate-200">Date:</span> {assessmentDateLabel}
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
-                        {assessmentStatus === 'open'
-                          ? `The assessment link is live until ${assessmentCloseTimeLabel} today.`
-                          : `The assessment link opens at ${assessmentOpenTimeLabel} on ${assessmentDateLabel} (${assessmentWindowLabel}).`}
+                        <span>
+                          <span className="font-semibold text-slate-200">Time:</span> {assessmentWindowLabel}
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
-                        Use only the official link on this page. For help, email contact@genaixis.com.
+                        <span>
+                          <span className="font-semibold text-slate-200">Mode:</span> Online
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
+                        Interested candidates can attend the online assessment at the scheduled time through the
+                        official LearnStackHub link below.
                       </li>
                     </ul>
                   </div>
@@ -272,10 +290,10 @@ export default function Careers() {
         <div className="absolute inset-0 grid-pattern opacity-30" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            tag="Roles"
-            title="Intern & Java Developer"
-            titleHighlight="applications closed"
-            description="The Intern and Java Developer roles remain listed for reference. Applications for both positions are currently closed."
+            tag="Open Roles"
+            title="We are hiring"
+            titleHighlight="Interns"
+            description="3-month WFH internship. The Java Developer role remains listed below but applications are currently closed."
           />
 
           <div className="grid gap-5">
@@ -325,6 +343,32 @@ export default function Careers() {
                       <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400 sm:text-base">
                         {role.summary}
                       </p>
+                      {role.whoCanApply && role.whoCanApply.length > 0 && (
+                        <div className="mt-5">
+                          <h4 className="text-sm font-semibold text-white">Who Can Apply?</h4>
+                          <ul className="mt-2 space-y-1.5 text-sm text-slate-400">
+                            {role.whoCanApply.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {role.whatWeOffer && role.whatWeOffer.length > 0 && (
+                        <div className="mt-5">
+                          <h4 className="text-sm font-semibold text-white">What We Offer</h4>
+                          <ul className="mt-2 space-y-1.5 text-sm text-slate-400">
+                            {role.whatWeOffer.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-300" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                       <div className="mt-5 flex flex-wrap gap-2">
                         {role.skills.map((skill) => (
                           <span
@@ -368,7 +412,7 @@ export default function Careers() {
               tag="Future Areas"
               title="Other role areas we may hire for"
               titleHighlight="later"
-              description="These are not open right now. We are not actively hiring for any roles at the moment."
+              description="These are not open right now. We are currently hiring for the Intern role."
             />
 
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -539,20 +583,20 @@ export default function Careers() {
             <Sparkles className="h-7 w-7 text-brand-400" />
           </div>
           <SectionHeader
-            tag="Stay Connected"
-            title="Interested in"
-            titleHighlight="future roles?"
-            description="Intern applications are currently closed. For general career enquiries, reach out to our team at contact@genaixis.com."
+            tag="Apply Now"
+            title="Ready to join as an"
+            titleHighlight="Intern?"
+            description="Send your resume to our team at contact@genaixis.com for the 3-month WFH internship."
           />
           <div className="flex w-full max-w-md flex-col items-stretch gap-3 sm:mx-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-            <span
-              aria-disabled="true"
-              title="Applications for the Intern role are currently closed"
-              className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-sm font-semibold text-slate-500 opacity-70 sm:w-auto sm:px-7"
+            <a
+              href={getApplyMailto('Intern')}
+              className="premium-button inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-500 via-brand-600 to-violet-500 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:from-brand-400 hover:to-violet-400 sm:w-auto sm:px-7"
             >
-              <span>Apply for Intern — Closed</span>
+              <span>Apply for Intern</span>
+              <span className="hidden sm:inline">— {applyEmail}</span>
               <ArrowRight className="h-4 w-4 flex-shrink-0" />
-            </span>
+            </a>
             <a
               href={`mailto:${applyEmail}?subject=Future%20Career%20Enquiry%20-%20GENAIXIS`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/20 bg-brand-500/10 px-5 py-3.5 text-sm font-semibold text-brand-200 transition hover:border-brand-400/40 hover:bg-brand-500/15 sm:w-auto sm:px-7"
