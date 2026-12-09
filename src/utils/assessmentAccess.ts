@@ -1,4 +1,4 @@
-export const assessmentUrl = 'https://www.learnstackhub.com/assessment';
+export const assessmentUrl = 'https://www.learnstackhub.com/l1assessment';
 
 const ASSESSMENT_TIMEZONE = 'Asia/Kolkata';
 const ASSESSMENT_DATE = '2026-12-09'; // 09-12-2026
